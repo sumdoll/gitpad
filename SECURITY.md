@@ -1,12 +1,12 @@
 # Security policy
 
 Report suspected vulnerabilities privately through
-[GitHub Security Advisories](https://github.com/TokenBrice/GitHobotnica/security/advisories/new)
-for `TokenBrice/GitHobotnica`. This includes GitHub credential exposure,
+[GitHub Security Advisories](https://github.com/sumdoll/gitpad/security/advisories/new)
+for `sumdoll/gitpad`. This includes GitHub credential exposure,
 unsafe behavior in `git` or `gh` subprocesses, and unexpected URL
 destinations or schemes when processing remotes, API data, or links.
 
-Include the GitHobotnica version or commit, operating system, affected
+Include the Gitpad version or commit, operating system, affected
 feature, reproduction steps using test data, and the observed impact.
 Redact tokens, credential helper output, private repository URLs, and
 personal data. Keep vulnerability details out of public issues and pull

@@ -1,19 +1,19 @@
-# Working on GitHobotnica
+# Working on Gitpad
 
-GitHobotnica is a GitComet-based desktop client with a compiled-in GitHub.com
-extension. See the [fork architecture](docs/githobotnica-architecture.md) for
+Gitpad is a GitComet-based desktop client with a compiled-in GitHub.com
+extension. See the [fork architecture](docs/gitpad-architecture.md) for
 extension and desktop behavior, and the [contributor guide](CONTRIBUTING.md)
 for workspace conventions.
 
 ## Branches and upstream sync
 
-- `githobotnica` is the active fork branch and the target for fork pull requests.
+- `gitpad` is the active fork branch and the target for fork pull requests.
 - `dev` is the untouched local mirror of `upstream/dev`. Keep fork commits off
   `dev` and keep the upstream remote read-only.
 - Sync from the fork branch after setting up the `upstream` remote:
 
   ```bash
-  git switch githobotnica
+  git switch gitpad
   git fetch upstream && git merge upstream/dev
   ```
 
@@ -24,9 +24,9 @@ for workspace conventions.
 
 ## Fork boundary
 
-- `crates/githobotnica` is the launcher. It supplies the product identity and
+- `crates/gitpad` is the launcher. It supplies the product identity and
   assets and registers the GitHub extension through `gitcomet_app::AppLaunch`.
-- `crates/githobotnica-github` owns GitHub behavior. Its only direct workspace
+- `crates/gitpad-github` owns GitHub behavior. Its only direct workspace
   library dependencies are `gitcomet-extension-api`, `gitcomet-core`,
   `gitcomet-state`, and `gitcomet-ui-kit`. Keep `gitcomet-ui-gpui` and
   `gitcomet-app` out of its dependency graph.
@@ -46,29 +46,29 @@ Use the toolchain in `rust-toolchain.toml` and the system packages in the
 [build guide](README.md#build-on-arch-linux-or-endeavouros).
 
 ```bash
-cargo build --locked -p githobotnica
-cargo run --locked -p githobotnica -- /path/to/repository
-cargo build --locked --profile release-local -p githobotnica
-cargo test --locked -p githobotnica -p githobotnica-github
-cargo clippy --locked -p githobotnica -p githobotnica-github --all-targets -- -D warnings
+cargo build --locked -p gitpad
+cargo run --locked -p gitpad -- /path/to/repository
+cargo build --locked --profile release-local -p gitpad
+cargo test --locked -p gitpad -p gitpad-github
+cargo clippy --locked -p gitpad -p gitpad-github --all-targets -- -D warnings
 python3 scripts/dev/preflight.py
 ```
 
-The release-local executable is `target/release-local/githobotnica` on Linux
+The release-local executable is `target/release-local/gitpad` on Linux
 and macOS. The preflight checks workspace formatting, source layout, identity
 literals, documentation links, the license list, and crate boundaries.
 
 Use the separate fork context when working with the CI test runner:
 
 ```bash
-python3 scripts/ci/run.py compile --context githobotnica
-python3 scripts/ci/run.py test --context githobotnica
+python3 scripts/ci/run.py compile --context gitpad
+python3 scripts/ci/run.py test --context gitpad
 ```
 
 The `workspace` context excludes both fork packages so the launcher's
 `gitcomet-app/ui-gpui` feature cannot propagate into the headless app.
 
-[GitHobotnica CI](.github/workflows/githobotnica-ci.yml) runs the preflight
+[Gitpad CI](.github/workflows/gitpad-ci.yml) runs the preflight
 checks and builds, lints, and tests the fork packages on Linux. Use the
 upstream test contexts when touching shared crates. In particular, use
 `--context app` for changes that could affect headless CLI use.
@@ -100,7 +100,7 @@ upstream test contexts when touching shared crates. In particular, use
 
 ## GitHub extension module map
 
-Paths are relative to [`crates/githobotnica-github/src`](crates/githobotnica-github/src).
+Paths are relative to [`crates/gitpad-github/src`](crates/gitpad-github/src).
 
 | Module | Responsibility |
 | --- | --- |

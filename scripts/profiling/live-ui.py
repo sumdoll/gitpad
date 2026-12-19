@@ -26,7 +26,7 @@ order on odd pairs; pass --reverse in a second session.
 Each run gets its own headless mutter unless --display desktop (see
 scripts/profiling/README.md). Input is always dispatched inside the app.
 
-For history-scroll-240hz, use a githobotnica binary and a long indexed
+For history-scroll-240hz, use a gitpad binary and a long indexed
 repository with GitHub author avatars. Run on a fixed-refresh 5120×1440
 desktop at 240 Hz with the app filling the output. The run starts with an
 empty avatar cache and repeats the initial sweep after a warm-up.
@@ -623,7 +623,7 @@ def smaps_breakdown(pid):
                         kind = "shared_libraries"
                     elif name.startswith("["):
                         kind = "kernel_special"
-                    elif os.path.basename(name).startswith(("gitcomet", "githobotnica")):
+                    elif os.path.basename(name).startswith(("gitcomet", "gitpad")):
                         kind = "binary"
                     else:
                         kind = "files_mapped"
@@ -981,7 +981,7 @@ def run_once(binary, repository, name, output, timeout, metadata=True, display="
     capture["outcome"] = "passed" if process.returncode == 0 else "failed"
     capture["timeout"] = timeout_problem
     if name == HISTORY_240HZ:
-        avatar_cache = output / "profile/cache" / "githobotnica/avatars"
+        avatar_cache = output / "profile/cache" / "gitpad/avatars"
         capture["avatar_cache_writes_unix_ms"] = sorted(
             entry.stat().st_mtime_ns / 1e6 for entry in avatar_cache.glob("*")
             if entry.is_file() and len(entry.name) == 64)

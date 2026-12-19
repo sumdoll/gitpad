@@ -16,7 +16,7 @@ GitComet Dark.
 | Dark | Light | Source |
 | --- | --- | --- |
 | GitComet Dark, Amber Dark | GitComet Light, Sunset Veil | GitComet |
-| Hobotnica Dark | Hobotnica Light | GitHobotnica |
+| Gitpad Dark | Gitpad Light | Gitpad |
 | Grove Dark, Ocean Dark, Ember Dark, Iris Dark, Rose Dark | Grove Light, Ocean Light, Ember Light, Iris Light, Rose Light | GitComet, palettes adapted from [t3code](https://github.com/pingdotgg/t3code) |
 | Tokyo Night, Tokyo Night Storm | Tokyo Night Light | [Tokyo Night](https://github.com/tokyo-night/tokyo-night-vscode-theme) |
 | GitHub Dark | GitHub Light | [GitHub VS Code Theme](https://github.com/primer/github-vscode-theme) |
@@ -46,8 +46,8 @@ GitComet creates the user themes directory on startup and only loads custom `.js
 | macOS | `~/Library/Application Support/gitcomet/themes` |
 | Windows | `%LOCALAPPDATA%\\gitcomet\\themes` or `%APPDATA%\\gitcomet\\themes` |
 
-Forks use their own `<app>/themes` directory. On Linux, GitHobotnica uses
-`$XDG_DATA_HOME/githobotnica/themes` or `~/.local/share/githobotnica/themes/`.
+Forks use their own `<app>/themes` directory. On Linux, Gitpad uses
+`$XDG_DATA_HOME/gitpad/themes` or `~/.local/share/gitpad/themes/`.
 
 ## JSON Schema
 

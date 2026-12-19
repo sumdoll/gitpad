@@ -1,0 +1,15 @@
+Source: gitpad
+Maintainer: Gitpad contributors <sumdoll@163.com>
+Section: utils
+Priority: optional
+Standards-Version: 4.7.0
+Homepage: https://github.com/sumdoll/gitpad
+
+Package: gitpad
+Architecture: @DEB_ARCH@
+Depends: git, ${shlibs:Depends}, libvulkan1 | libegl1
+Recommends: libwayland-client0, libwayland-egl1, hicolor-icon-theme
+Suggests: git-lfs, gnupg, openssh-client, xdg-utils, xdg-desktop-portal, fonts-noto-cjk, fonts-noto-color-emoji
+Description: Desktop Git client with GitHub pull requests, reviews, checks and issues
+ Gitpad is a desktop Git client built on GitComet that adds GitHub pull
+ requests, reviews, checks and issues alongside local Git history.

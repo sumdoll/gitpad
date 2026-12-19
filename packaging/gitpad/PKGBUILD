@@ -1,0 +1,62 @@
+pkgname=gitpad-git
+pkgver=0.3.0.r831.ga645002f
+pkgrel=1
+pkgdesc='Desktop Git client with GitHub pull requests, reviews, checks and issues'
+arch=('x86_64' 'aarch64')
+url='https://github.com/sumdoll/gitpad'
+license=('AGPL-3.0-only')
+depends=(
+  'git'
+  'glibc'
+  'libgcc'
+  'hicolor-icon-theme'
+  'fontconfig'
+  'freetype2'
+  'libxcb'
+  'libxkbcommon'
+  'libxkbcommon-x11'
+  'wayland'
+  'libglvnd'
+)
+makedepends=('cargo' 'clang' 'mold' 'pkgconf')
+optdepends=(
+  'xdg-desktop-portal-gtk: native file chooser portal for Hyprland/Wayland'
+  'github-cli: sign in to GitHub via gh auth login'
+  'git-lfs: Git LFS support'
+  'gnupg: commit signature verification'
+  'openssh: SSH remotes'
+  'vulkan-icd-loader: preferred Vulkan renderer (otherwise uses EGL)'
+)
+provides=('gitpad')
+conflicts=('gitpad')
+options=('!strip' '!debug')
+source=("gitpad::git+${url}.git#branch=main")
+sha256sums=('SKIP')
+
+pkgver() {
+  cd "$srcdir/gitpad"
+  local version
+  version=$(sed -n 's/^version = "\(.*\)"$/\1/p' crates/gitpad/Cargo.toml)
+  printf '%s.r%s.g%s\n' "$version" "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
+}
+
+build() {
+  cd "$srcdir/gitpad"
+  CARGO_TARGET_DIR=target cargo build --locked --release -p gitpad
+}
+
+package() {
+  cd "$srcdir/gitpad"
+  local assets=crates/gitpad/assets
+  local icons="$pkgdir/usr/share/icons/hicolor"
+  local size
+  install -Dm755 target/release/gitpad "$pkgdir/usr/bin/gitpad"
+  install -Dm644 "$assets/linux/gitpad.desktop" "$pkgdir/usr/share/applications/gitpad.desktop"
+  for size in 32 48 128 256 512; do
+    install -Dm644 "$assets/linux/hicolor/${size}x${size}/apps/gitpad.png" \
+      "$icons/${size}x${size}/apps/gitpad.png"
+  done
+  install -Dm644 "$assets/logo.svg" "$icons/scalable/apps/gitpad.svg"
+  install -Dm644 -t "$pkgdir/usr/share/licenses/$pkgname" LICENSE-AGPL-3.0 NOTICE
+  install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
+}

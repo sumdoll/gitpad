@@ -49,5 +49,5 @@ crates/gitcomet-ui-gpui/src/workspaces.rs identifier 1 thread name
 crates/gitcomet-ui-kit/src/click.rs identifier 1 internal element id
 crates/gitcomet/build.rs identifier 3 GitComet executable's Windows resources
 crates/gitcomet/src/bin/perf_app_launch.rs identifier 1 benchmark launches GitComet's own executable
-crates/githobotnica/src/main.rs display-name 3 GitHobotnica credits GitComet, which it is built on
-crates/githobotnica/src/main.rs package-metadata 1 GitHobotnica's own identity (definition site)
+crates/gitpad/src/main.rs display-name 3 Gitpad credits GitComet, which it is built on
+crates/gitpad/src/main.rs package-metadata 1 Gitpad's own identity (definition site)

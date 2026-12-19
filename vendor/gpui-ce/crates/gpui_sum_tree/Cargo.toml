@@ -1,0 +1,32 @@
+[package]
+name = "gpui_ce_sum_tree"
+version = "0.4.0"
+edition = "2024"
+license = "Apache-2.0"
+description = "Copy-on-write B+ tree with monoidal summaries for gpui-ce (vendored from Zed)."
+publish = true
+
+[lib]
+name = "sum_tree"
+path = "src/sum_tree.rs"
+doctest = false
+
+[dependencies]
+heapless = "0.9"
+rayon = "1.12"
+log = "0.4"
+tracing = { version = "0.1", features = ["attributes"] }
+proptest = { version = "1.12", features = ["attr-macro"], optional = true }
+
+[dev-dependencies]
+rand = "0.10"
+proptest = { version = "1.12", features = ["attr-macro"] }
+
+[features]
+test-support = ["proptest"]
+
+[package.metadata.cargo-shear]
+ignored = ["tracing"]
+
+[lints]
+workspace = true

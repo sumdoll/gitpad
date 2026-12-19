@@ -29,11 +29,12 @@ members = [
   "vendor/difftastic",
   # Upstream source, a member so its dependencies are the workspace's versions.
   "vendor/mermaid-rs-renderer",
-  # GitHobotnica fork crates
-  "crates/githobotnica",
-  "crates/githobotnica-github",
+  # Gitpad fork crates
+  "crates/gitpad",
+  "crates/gitpad-github",
 ]
 exclude = [
+  "vendor/gpui-ce",
   "vendor/block",
   "vendor/block/test_utils",
   "crates/gitcomet-filesystem-native",
@@ -100,9 +101,9 @@ default-members = [
   "crates/gitcomet-ui-media",
   "crates/gitcomet-ui-terminal",
   "vendor/difftastic",
-  # GitHobotnica fork crates
-  "crates/githobotnica",
-  "crates/githobotnica-github",
+  # Gitpad fork crates
+  "crates/gitpad",
+  "crates/gitpad-github",
 ]
 
 [workspace.package]
@@ -112,6 +113,32 @@ license = "AGPL-3.0-only"
 authors = ["AutoExplore Oy <info@autoexplore.ai>"]
 repository = "https://github.com/Auto-Explore/GitComet"
 rust-version = "1.100.0"
+
+# gpui-ce is vendored so the Linux X11 backend can treat KWin as supporting
+# _GTK_FRAME_EXTENTS; see vendor/gpui-ce/README-gitpad.md.
+[patch."https://github.com/Havunen/gpui-ce.git"]
+gpui-ce = { path = "vendor/gpui-ce/crates/gpui" }
+gpui_ce_apple = { path = "vendor/gpui-ce/crates/gpui_apple" }
+gpui_ce_collections = { path = "vendor/gpui-ce/crates/gpui_collections" }
+gpui_ce_derive_refineable = { path = "vendor/gpui-ce/crates/gpui_derive_refineable" }
+gpui_ce_linux = { path = "vendor/gpui-ce/crates/gpui_linux" }
+gpui_ce_macos = { path = "vendor/gpui-ce/crates/gpui_macos" }
+gpui_ce_macros = { path = "vendor/gpui-ce/crates/gpui_macros" }
+gpui_ce_media = { path = "vendor/gpui-ce/crates/gpui_media" }
+gpui_ce_parley = { path = "vendor/gpui-ce/crates/gpui_ce_parley" }
+gpui_ce_platform = { path = "vendor/gpui-ce/crates/gpui_platform" }
+gpui_ce_refineable = { path = "vendor/gpui-ce/crates/gpui_refineable" }
+gpui_ce_render = { path = "vendor/gpui-ce/crates/gpui_render" }
+gpui_ce_scheduler = { path = "vendor/gpui-ce/crates/gpui_scheduler" }
+gpui_ce_shared_string = { path = "vendor/gpui-ce/crates/gpui_shared_string" }
+gpui_ce_sum_tree = { path = "vendor/gpui-ce/crates/gpui_sum_tree" }
+gpui_ce_util = { path = "vendor/gpui-ce/crates/gpui_ce_util" }
+gpui_ce_web = { path = "vendor/gpui-ce/crates/gpui_web" }
+gpui_ce_wgpu = { path = "vendor/gpui-ce/crates/gpui_wgpu" }
+gpui_ce_windows = { path = "vendor/gpui-ce/crates/gpui_windows" }
+gpui_xim = { path = "vendor/gpui-ce/crates/xim" }
+xim-ctext = { path = "vendor/gpui-ce/crates/xim_ctext" }
+xim-parser = { path = "vendor/gpui-ce/crates/xim_parser" }
 
 [patch.crates-io]
 # block 0.1.6 has no released fix for its uninhabited extern class static.
@@ -142,7 +169,7 @@ gitcomet-ui-kit = { path = "crates/gitcomet-ui-kit" }
 gitcomet-ui-media = { path = "crates/gitcomet-ui-media" }
 gitcomet-ui-terminal = { path = "crates/gitcomet-ui-terminal" }
 gitcomet-win32-window-utils = { path = "crates/win32-window-utils" }
-githobotnica-github = { path = "crates/githobotnica-github" }
+gitpad-github = { path = "crates/gitpad-github" }
 
 # External crates
 alacritty_terminal = "0.26"

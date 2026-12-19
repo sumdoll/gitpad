@@ -457,7 +457,7 @@ class History240HzTests(unittest.TestCase):
     def test_smaps_attributes_both_product_binaries_separately_from_mapped_files(self):
         mappings = io.StringIO("".join(
             f"1000-2000 r-xp 00000000 08:01 42 {name}\nPss: {size} kB\n"
-            for name, size in (("/usr/bin/gitcomet", 10), ("/usr/bin/githobotnica (deleted)", 20),
+            for name, size in (("/usr/bin/gitcomet", 10), ("/usr/bin/gitpad (deleted)", 20),
                                ("/usr/share/data.bin", 5))))
         with patch.object(live, "open", create=True, return_value=mappings) as read:
             self.assertEqual(live.smaps_breakdown(123), {"binary": 30, "files_mapped": 5})
@@ -466,11 +466,11 @@ class History240HzTests(unittest.TestCase):
     def test_capture_collects_crashes_and_avatar_write_timestamps_from_the_isolated_profile(self):
         def launch(_command, *, env, **_kwargs):
             state = Path(env["XDG_STATE_HOME"])
-            for product in ("gitcomet", "githobotnica"):
+            for product in ("gitcomet", "gitpad"):
                 crashes = state / product / "crashes"
                 crashes.mkdir(parents=True)
                 (crashes / f"{product}.json").touch()
-            avatars = Path(env["XDG_CACHE_HOME"]) / "githobotnica/avatars"
+            avatars = Path(env["XDG_CACHE_HOME"]) / "gitpad/avatars"
             avatars.mkdir(parents=True)
             for name, seconds in (("a" * 64, 2), ("b" * 64, 1), ("partial", 3)):
                 avatar = avatars / name
@@ -481,7 +481,7 @@ class History240HzTests(unittest.TestCase):
 
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            binary = root / "GitHobotnica.app/Contents/MacOS/githobotnica"
+            binary = root / "Gitpad.app/Contents/MacOS/gitpad"
             binary.parent.mkdir(parents=True)
             binary.touch()
             output = root / "capture"
@@ -491,7 +491,7 @@ class History240HzTests(unittest.TestCase):
                 live.run_once(binary, root, live.HISTORY_240HZ, output, 1,
                               metadata=False, display="desktop", cold_gpu_cache=True)
             capture = json.loads((output / "capture.json").read_text())
-            self.assertEqual(capture["crash_reports"], ["gitcomet.json", "githobotnica.json"])
+            self.assertEqual(capture["crash_reports"], ["gitcomet.json", "gitpad.json"])
             self.assertEqual(capture["avatar_cache_writes_unix_ms"], [1000, 2000])
 
     def test_summary_requires_full_output_cached_avatars_and_present_witnesses(self):
@@ -530,7 +530,7 @@ class History240HzTests(unittest.TestCase):
             for key, value, problem in (
                 ("window_geometries", {}, "the measured window did not fill the 5120×1440 output"),
                 ("avatar_cache_writes_unix_ms", [1021], "no avatars reached the isolated cache before the warm sweep"),
-                ("crash_reports", ["githobotnica.json"], "crash reports: ['githobotnica.json']"),
+                ("crash_reports", ["gitpad.json"], "crash reports: ['gitpad.json']"),
             ):
                 with self.subTest(key=key):
                     result = summarize(dict(capture, **{key: value}), records)

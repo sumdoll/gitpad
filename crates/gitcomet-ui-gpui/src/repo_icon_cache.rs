@@ -730,13 +730,13 @@ mod tests {
     }
 
     #[test]
-    fn resolves_githobotnica_repo_icon_end_to_end() {
+    fn resolves_gitpad_repo_icon_end_to_end() {
         let root = Path::new(env!("CARGO_MANIFEST_DIR"))
             .parent()
             .and_then(Path::parent)
             .unwrap();
-        let resolved = resolve_icon_path(root).expect("githobotnica hobotnica.json icon resolves");
-        assert!(resolved.ends_with("crates/githobotnica/assets/logo.svg"));
+        let resolved = resolve_icon_path(root).expect("gitpad hobotnica.json icon resolves");
+        assert!(resolved.ends_with("crates/gitpad/assets/logo.svg"));
         let pixels = load_icon_pixels(&resolved, &mut Resizer::new()).unwrap();
         assert_eq!(pixels.len(), (SIDE * SIDE * 4) as usize);
         assert!(pixels.chunks_exact(4).any(|p| p[3] > 0));

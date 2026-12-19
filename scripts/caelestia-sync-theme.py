@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Sync the current Caelestia scheme to the GitHobotnica user themes directory."""
+"""Sync the current Caelestia scheme to the Gitpad user themes directory."""
 
 import argparse
 import json
@@ -246,7 +246,7 @@ def main():
     state = xdg("XDG_STATE_HOME", ".local/state") / "caelestia/scheme.json"
     hypr = xdg("XDG_CONFIG_HOME", ".config") / "hypr/scheme"
     sources = (state, hypr / "current.lua", hypr / "current.conf")
-    destination = xdg("XDG_DATA_HOME", ".local/share") / "githobotnica/themes/caelestia.json"
+    destination = xdg("XDG_DATA_HOME", ".local/share") / "gitpad/themes/caelestia.json"
     last_error = None
     try:
         while True:

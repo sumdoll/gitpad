@@ -1053,11 +1053,11 @@ fn built_in_amber_dark_theme_loads_from_embedded_json() {
     );
 }
 
-/// The amber-and-cyan pair drawn from the GitHobotnica mark.
+/// The amber-and-cyan pair drawn from the Gitpad mark.
 #[test]
-fn built_in_hobotnica_themes_load_and_meet_aa() {
-    let dark = AppTheme::from_key("hobotnica_dark").expect("Hobotnica Dark should load");
-    let light = AppTheme::from_key("hobotnica_light").expect("Hobotnica Light should load");
+fn built_in_gitpad_themes_load_and_meet_aa() {
+    let dark = AppTheme::from_key("gitpad_dark").expect("Gitpad Dark should load");
+    let light = AppTheme::from_key("gitpad_light").expect("Gitpad Light should load");
 
     assert!(dark.is_dark);
     assert!(!light.is_dark);
@@ -1074,13 +1074,10 @@ fn built_in_hobotnica_themes_load_and_meet_aa() {
     assert_eq!(dark.colors.accent.solid, gpui::rgba(0xf59e0bff));
     assert_eq!(dark.colors.accent.foreground, gpui::rgba(0xfbbf24ff));
     assert_eq!(dark.colors.status.info.foreground, gpui::rgba(0x38bdf8ff));
-    assert_eq!(theme_label("hobotnica_dark"), Some("Hobotnica Dark".into()));
-    assert_eq!(
-        theme_label("hobotnica_light"),
-        Some("Hobotnica Light".into())
-    );
+    assert_eq!(theme_label("gitpad_dark"), Some("Gitpad Dark".into()));
+    assert_eq!(theme_label("gitpad_light"), Some("Gitpad Light".into()));
 
-    for (key, theme) in [("hobotnica_dark", dark), ("hobotnica_light", light)] {
+    for (key, theme) in [("gitpad_dark", dark), ("gitpad_light", light)] {
         let failures = readability_checks(theme)
             .into_iter()
             .filter(|check| check.ratio() < check.minimum)
@@ -2483,12 +2480,11 @@ fn product_branding_default_themes_rank_first_and_preserve_authored_labels() {
         2
     );
 
-    let custom_branding =
-        ProductBranding::new().with_default_themes("hobotnica_dark", "hobotnica_light");
+    let custom_branding = ProductBranding::new().with_default_themes("gitpad_dark", "gitpad_light");
     let dark_key = super::default_dark_theme_key_for(custom_branding);
     let light_key = super::default_light_theme_key_for(custom_branding);
-    assert_eq!(dark_key, "hobotnica_dark");
-    assert_eq!(light_key, "hobotnica_light");
+    assert_eq!(dark_key, "gitpad_dark");
+    assert_eq!(light_key, "gitpad_light");
     assert_eq!(
         super::theme_option_rank_for(dark_key, dark_key, light_key),
         0
@@ -2513,13 +2509,13 @@ fn product_branding_default_themes_rank_first_and_preserve_authored_labels() {
     );
     assert_eq!(
         super::house_theme_label_for(
-            "hobotnica_dark",
-            "Hobotnica Dark".into(),
+            "gitpad_dark",
+            "Gitpad Dark".into(),
             dark_key,
             light_key,
             "Custom Fork"
         ),
-        "Hobotnica Dark"
+        "Gitpad Dark"
     );
 
     // Unknown keys fall back to the kit's bundled defaults.

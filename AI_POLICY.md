@@ -1,12 +1,12 @@
-# GitHobotnica AI Policy
+# Gitpad AI Policy
 
-You may use AI tools to write code, tests and documentation for GitHobotnica, but a human must review every change before it is merged.
+You may use AI tools to write code, tests and documentation for Gitpad, but a human must review every change before it is merged.
 
 This policy covers everyone who contributes, maintainers included, and every kind of contribution: code, tests, documentation, commit messages, pull requests, issues and review comments. An AI tool is any generative model or agent, from inline code completion to a coding agent that edits files and runs commands.
 
 ## Human review
 
-No change merges into GitHobotnica until a human has reviewed all of it.
+No change merges into Gitpad until a human has reviewed all of it.
 
 - **The submitter reviews first.** Before you ask anyone else to review a change, read every line of it, including the tests and documentation an AI tool wrote. You understand what each part does and why, and can explain it to a reviewer without asking the tool again.
 - **The submitter verifies.** Run the builds and checks in [Testing](CONTRIBUTING.md#testing) that apply to the change. State what you verified and identify any applicable checks you could not run, with the reason. Check that the tests an AI tool wrote can fail when the behavior they test breaks.

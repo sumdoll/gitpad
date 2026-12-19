@@ -2,14 +2,14 @@
 
 ### Contribution license
 
-GitHobotnica uses an inbound-equals-outbound policy. By submitting a
+Gitpad uses an inbound-equals-outbound policy. By submitting a
 contribution, you license it under [AGPL-3.0-only](LICENSE-AGPL-3.0), the
 same license under which the fork distributes it. You retain copyright
 and need no separate agreement. Obtain permission before contributing
 employer-owned or other third-party material. Identify its source,
 license, and affected files in the pull request and preserve attribution.
 
-Send fork work to the `githobotnica` branch. For fixes or features that
+Send fork work to the `gitpad` branch. For fixes or features that
 apply to GitComet generally, contribute to [upstream GitComet](https://github.com/Auto-Explore/GitComet)
 under its contribution process. If you change a shared `crates/gitcomet-*`
 crate here, date and record the change in [NOTICE](NOTICE).
@@ -22,11 +22,11 @@ You may use AI tools for your contribution. The [AI policy](AI_POLICY.md) sets w
 
 See [Architecture](docs/architecture.md) for dependency boundaries, state flow,
 repository lifetimes, and document ownership. The
-[fork architecture](docs/githobotnica-architecture.md) describes the GitHub
+[fork architecture](docs/gitpad-architecture.md) describes the GitHub
 extension and launcher.
 
-- `crates/githobotnica`: fork product identity, branding, executable, and extension registration.
-- `crates/githobotnica-github`: GitHub pull requests, reviews, checks, issues, and History annotations through the public extension API.
+- `crates/gitpad`: fork product identity, branding, executable, and extension registration.
+- `crates/gitpad-github`: GitHub pull requests, reviews, checks, issues, and History annotations through the public extension API.
 
 - `crates/gitcomet-base`: product identity (`identity`), per-user directories (`platform::dirs`), platform detection, file utilities, panic containment (`panic`), operation traces and work counters. No Git domain types; core re-exports these modules at their `gitcomet_core::` paths.
 - `crates/gitcomet-text`: text foundations without GPUI itself: rope and text model, tab expansion, instrumented LRU caches, syntax token kinds, date and time formatting, and cached path display. The UI kit re-exports `rope` and `text_model`.
@@ -88,9 +88,9 @@ Linux prerequisites:
 
 Cargo uses `scripts/linux/mold-linker.sh` to select mold through Clang for all Linux build profiles, including tests, coverage, and profiling. CI and Linux releases use the same pinned installer. See the [mold 3.0.0 release](https://github.com/rui314/mold/releases/tag/v3.0.0) for upstream binaries and source installation on other architectures.
 
-To verify the linker after building, run `readelf -p .comment target/debug/githobotnica`
+To verify the linker after building, run `readelf -p .comment target/debug/gitpad`
 and look for the mold version. To temporarily use the system linker on x86_64
-Linux, run `CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_LINKER=cc cargo build --locked -p githobotnica`
+Linux, run `CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_LINKER=cc cargo build --locked -p gitpad`
 (use `CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_LINKER` on ARM64).
 
 Windows prerequisites (Windows 10/11):
@@ -100,11 +100,11 @@ Windows prerequisites (Windows 10/11):
 - Ensure both MSVC tools and Windows 10/11 SDK components are installed.
 - This repo configures Cargo to use `scripts/windows/windows-lld-linker.cmd` for x64 and ARM64 Windows builds. The wrapper uses the active Rust toolchain's bundled `rust-lld` linker and discovers the MSVC and Windows SDK libraries, so `cargo build` works from a regular PowerShell/CMD shell. No separate LLVM installation is needed; the Visual Studio components above are still required.
 
-Build and run GitHobotnica with the pinned Rust toolchain:
+Build and run Gitpad with the pinned Rust toolchain:
 
 ```bash
-cargo build --locked -p githobotnica
-cargo run --locked -p githobotnica -- /path/to/repository
+cargo build --locked -p gitpad
+cargo run --locked -p gitpad -- /path/to/repository
 ```
 
 To build the upstream command-line app without GPUI for shared-code work:
@@ -115,11 +115,11 @@ cargo build --locked -p gitcomet --no-default-features --features gix
 
 ### Testing
 
-For fork changes, run the commands used by [GitHobotnica CI](.github/workflows/githobotnica-ci.yml):
+For fork changes, run the commands used by [Gitpad CI](.github/workflows/gitpad-ci.yml):
 
 ```bash
-cargo test --locked -p githobotnica -p githobotnica-github
-cargo clippy --locked -p githobotnica -p githobotnica-github --all-targets -- -D warnings
+cargo test --locked -p gitpad -p gitpad-github
+cargo clippy --locked -p gitpad -p gitpad-github --all-targets -- -D warnings
 python3 scripts/dev/preflight.py
 ```
 
@@ -152,7 +152,7 @@ run. The `app` context disables GUI features; `app-gui` covers browser startup,
 terminal detachment, and the browser-instance broker in the application crates.
 Run the same commands with
 `--context example` to check the downstream extension product in its separate
-feature context. Use `--context githobotnica` for the fork's two
+feature context. Use `--context gitpad` for the fork's two
 packages. Recompile a context after changing its code.
 
 Large unit-test suites use private child modules. Tests move with the code they
@@ -219,5 +219,5 @@ for the comparison of tools and formats.
 
 Upstream's Linux, macOS, and Windows packaging applies to GitComet. See the
 [upstream repository](https://github.com/Auto-Explore/GitComet) for its release
-process. The [GitHobotnica build guide](README.md#build-on-arch-linux-or-endeavouros)
+process. The [Gitpad build guide](README.md#build-on-arch-linux-or-endeavouros)
 covers building and installing the fork from source.

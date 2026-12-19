@@ -1,0 +1,11 @@
+[Desktop Entry]
+Name=Gitpad
+GenericName=Git Client
+Comment=Git client with GitHub pull requests, reviews, checks and issues
+Exec=gitpad %f
+Icon=gitpad
+Terminal=false
+Type=Application
+Categories=Development;RevisionControl;
+StartupNotify=true
+StartupWMClass=gitpad

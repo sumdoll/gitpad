@@ -694,7 +694,7 @@ mod tests {
         use super::desktop_entry_exec_path;
 
         for path in [
-            "/usr/bin/githobotnica",
+            "/usr/bin/gitpad",
             "/opt/Git Comet/git%f",
             "/tmp/a\"b\\c$d`e",
             "/tmp/trailing\\",

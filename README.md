@@ -1,9 +1,9 @@
-# <img alt="" src="crates/githobotnica/assets/logo.svg" width="40" /> GitHobotnica
+# <img alt="" src="crates/gitpad/assets/logo.svg" width="40" /> Gitpad
 
-[![GitHobotnica CI](https://github.com/TokenBrice/GitHobotnica/actions/workflows/githobotnica-ci.yml/badge.svg?branch=githobotnica)](https://github.com/TokenBrice/GitHobotnica/actions/workflows/githobotnica-ci.yml)
+[![Gitpad CI](https://github.com/sumdoll/gitpad/actions/workflows/gitpad-ci.yml/badge.svg?branch=main)](https://github.com/sumdoll/gitpad/actions/workflows/gitpad-ci.yml)
 [![License: AGPL-3.0-only](https://img.shields.io/badge/license-AGPL--3.0--only-blue)](LICENSE-AGPL-3.0)
 
-GitHobotnica is a desktop Git client for GitHub.com pull requests, reviews,
+Gitpad is a desktop Git client for GitHub.com pull requests, reviews,
 checks, and issues alongside local Git history. It extends GitComet's Git
 and diff tools. Open a local clone that has a GitHub.com remote to get started.
 
@@ -13,7 +13,7 @@ Open **Activity** beside Actions, or choose **Show Activity** in the
 command palette. It collects local branch tips from the open repositories
 in this window, including branches checked out in linked worktrees. It
 shows up to 20 branches per clone, prioritizing checked-out branches.
-GitHobotnica reads Git metadata and queries GitHub without fetching,
+Gitpad reads Git metadata and queries GitHub without fetching,
 pushing or switching your checkout.
 
 - **New** shows local or remote tip changes observed in this window since
@@ -63,7 +63,7 @@ results require access to the repositories, pull requests and checks.
 gh auth login --hostname github.com
 ```
 
-GitHobotnica takes the first available credential in this order:
+Gitpad takes the first available credential in this order:
 
 1. `GH_TOKEN` from the app's environment.
 2. `GITHUB_TOKEN` from the app's environment.
@@ -97,9 +97,9 @@ Use the Vulkan driver for your GPU and install `github-cli` for `gh auth login`.
 Install [Rust with rustup](https://rustup.rs/). The checkout pins Rust 1.100.
 
 ```bash
-git clone --branch githobotnica https://github.com/TokenBrice/GitHobotnica.git
-cd GitHobotnica
-cargo build --locked --profile release-local -p githobotnica
+git clone --branch gitpad https://github.com/sumdoll/gitpad.git
+cd Gitpad
+cargo build --locked --profile release-local -p gitpad
 ```
 
 ### Install for your user on Hyprland
@@ -108,16 +108,16 @@ From the checkout, install the binary and open a repository from your
 Hyprland session:
 
 ```bash
-scripts/install-githobotnica-linux.sh
-scripts/install-githobotnica-linux.sh --check
-"$HOME/.local/bin/githobotnica" /path/to/repository
+scripts/install-gitpad-linux.sh
+scripts/install-gitpad-linux.sh --check
+"$HOME/.local/bin/gitpad" /path/to/repository
 ```
 
-The [Linux installer](scripts/install-githobotnica-linux.sh) adds the desktop
-entry and icons. Search for **GitHobotnica** in your application launcher.
-The native Wayland window uses the `githobotnica` app ID for Hyprland rules.
+The [Linux installer](scripts/install-gitpad-linux.sh) adds the desktop
+entry and icons. Search for **Gitpad** in your application launcher.
+The native Wayland window uses the `gitpad` app ID for Hyprland rules.
 For a system package on Arch or EndeavourOS, run `makepkg -si` in the
-directory containing the [source PKGBUILD](packaging/githobotnica/PKGBUILD).
+directory containing the [source PKGBUILD](packaging/gitpad/PKGBUILD).
 
 On Caelestia, run [`scripts/caelestia-sync-theme.py`](scripts/caelestia-sync-theme.py)
 and choose **Caelestia** in **Settings → Appearance**. Use `--watch` to
@@ -149,8 +149,8 @@ libxkbcommon-x11-devel` with `dnf`, then use the Linux build and install command
 
 Install the Xcode command-line tools with `xcode-select --install` and
 use rustup for Rust 1.100. The workspace targets macOS 15.0 or later.
-Run `cargo build --locked --profile release-local -p githobotnica` and
-launch `./target/release-local/githobotnica` from the checkout.
+Run `cargo build --locked --profile release-local -p gitpad` and
+launch `./target/release-local/gitpad` from the checkout.
 
 </details>
 
@@ -159,29 +159,29 @@ launch `./target/release-local/githobotnica` from the checkout.
 
 Install Git and Visual Studio 2022 Build Tools with **Desktop development
 with C++** and a Windows SDK. Use Rust 1.100 with the MSVC toolchain.
-Run `cargo build --locked --profile release-local -p githobotnica`, then
-launch `.\target\release-local\githobotnica.exe` in PowerShell.
+Run `cargo build --locked --profile release-local -p gitpad`, then
+launch `.\target\release-local\gitpad.exe` in PowerShell.
 
 </details>
 
 ## Command line and crash reports
 
 ```bash
-githobotnica /path/to/repository
-githobotnica --version
-githobotnica --help
-githobotnica setup --dry-run
+gitpad /path/to/repository
+gitpad --version
+gitpad --help
+gitpad setup --dry-run
 ```
 
 Put the binary on your `PATH` to use these commands. The default path is the
 current directory. `difftool` and `mergetool` open focused file views.
 `setup` configures Git and `uninstall` removes those Git settings.
 
-Linux crash reports live in `~/.local/state/githobotnica/crashes/` by
-default, or in `$XDG_STATE_HOME/githobotnica/crashes/` if set. On macOS,
-look in `~/Library/Logs/githobotnica/crashes/`. On Windows, look in
-`%LOCALAPPDATA%\githobotnica\crashes\`. Review reports for private data
-before attaching them to an [issue](https://github.com/TokenBrice/GitHobotnica/issues/new/choose).
+Linux crash reports live in `~/.local/state/gitpad/crashes/` by
+default, or in `$XDG_STATE_HOME/gitpad/crashes/` if set. On macOS,
+look in `~/Library/Logs/gitpad/crashes/`. On Windows, look in
+`%LOCALAPPDATA%\gitpad\crashes\`. Review reports for private data
+before attaching them to an [issue](https://github.com/sumdoll/gitpad/issues/new/choose).
 Send security reports through the [private channel](SECURITY.md).
 
 ## GitComet features
@@ -191,28 +191,28 @@ Send security reports through the [private channel](SECURITY.md).
 - [Git LFS](docs/git-lfs.md), [git-annex](docs/git-annex.md), and [bare repositories](docs/bare-repositories.md)
 - [Commit signature review](docs/commit-signature-review.md) and custom themes:
   Custom themes are loaded from JSON bundle files in your per-user themes directory
-  that GitHobotnica creates on startup; see [THEMES.md](docs/themes.md).
+  that Gitpad creates on startup; see [THEMES.md](docs/themes.md).
 
 ## Contributing and syncing upstream
 
-Send fork changes to `githobotnica`. The local `dev` mirrors `upstream/dev`.
+Send fork changes to `gitpad`. The local `dev` mirrors `upstream/dev`.
 Add the upstream remote once, then sync from the fork branch:
 
 ```bash
 git remote add upstream https://github.com/Auto-Explore/GitComet.git
-git switch githobotnica
+git switch gitpad
 git fetch upstream && git merge upstream/dev
 ```
 
-If the merge conflicts in `README.md`, keep the GitHobotnica front page
+If the merge conflicts in `README.md`, keep the Gitpad front page
 and integrate relevant upstream documentation changes. See the
 [contributor guide](CONTRIBUTING.md), [agent guide](AGENTS.md), and
-[fork architecture](docs/githobotnica-architecture.md).
+[fork architecture](docs/gitpad-architecture.md).
 
 ## Attribution and license
 
-GitHobotnica is an independent fork of GitComet by AutoExplore Oy.
+Gitpad is an independent fork of GitComet by AutoExplore Oy.
 AutoExplore Oy has no affiliation with this fork. Upstream lives at
 [Auto-Explore/GitComet](https://github.com/Auto-Explore/GitComet).
-GitHobotnica is licensed under [AGPL-3.0-only](LICENSE-AGPL-3.0).
+Gitpad is licensed under [AGPL-3.0-only](LICENSE-AGPL-3.0).
 [NOTICE](NOTICE) records attribution and changes to inherited code.

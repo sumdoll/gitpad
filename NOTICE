@@ -4,12 +4,12 @@ Contact: info@autoexplore.ai
 This project is licensed under the GNU Affero General Public License Version 3
 (AGPL-3.0-only). See LICENSE-AGPL-3.0.
 
-GitHobotnica
-Copyright (C) 2026 the GitHobotnica contributors
+Gitpad
+Copyright (C) 2026 the Gitpad contributors
 
-GitHobotnica is a modified version of GitComet. Modified in November 2026 to
-add GitHub pull requests, reviews, checks and issues (crates/githobotnica and
-crates/githobotnica-github, plus workspace manifest entries) and to enhance
+Gitpad is a modified version of GitComet. Modified in November 2026 to
+add GitHub pull requests, reviews, checks and issues (crates/gitpad and
+crates/gitpad-github, plus workspace manifest entries) and to enhance
 visual design, Linux/Wayland/Hyprland integration, and 240 Hz rendering/runtime
 performance across the following inherited crates and files:
 
@@ -28,7 +28,7 @@ performance across the following inherited crates and files:
 - crates/gitcomet-ui-gpui/src/view/panes/{diff/core_impl/live_syntax.rs,diff/diff_cache/syntax_documents.rs,history/annotations.rs,history/columns.rs,history/history_panel.rs,history/tests/columns.rs,main.rs,main/interactive_rebase.rs,main/tests.rs}
 - crates/gitcomet-ui-gpui/src/view/rows/{benchmarks/extension_fixtures.rs,history/mod.rs,history_canvas.rs,history_canvas/annotation_paint.rs,history_graph_paint.rs,history_graph_paint/tests.rs,mod.rs}
 - crates/gitcomet-ui-gpui/src/view/settings_window/mod.rs
-- crates/gitcomet-ui-kit/assets/themes/{gitcomet.json,hobotnica.json}
+- crates/gitcomet-ui-kit/assets/themes/{gitcomet.json,gitpad.json}
 - crates/gitcomet-ui-kit/src/{appearance.rs,components/{mod.rs,picker_prompt.rs,repository_badge.rs},lib.rs,linux_gui_env.rs,text_input.rs,text_input/configuration.rs,text_input/state.rs,text_input/tests/focus_events.rs,theme.rs,theme/contrast.rs,theme/tests.rs,window_chrome/controls.rs,window_chrome/mod.rs,window_chrome/tests.rs}
 - crates/gitcomet-ui-terminal/src/viewport.rs
 
@@ -78,7 +78,7 @@ details_collapsed layout state:
 - crates/gitcomet-ui-gpui/src/view/rows/{diff/{file_rows.rs,patch_rows.rs},history/mod.rs,history_canvas.rs,sidebar/{branch_rows.rs,branch_rows/{annex.rs,headers.rs}},status.rs}
 - crates/gitcomet-ui-gpui/src/view/settings_window/{appearance.rs,cards.rs,extension_host.rs,mod.rs,prefs.rs,render.rs,rows.rs,search.rs,tests/{appearance.rs,chrome_and_layout.rs},theme_grid.rs}
 - crates/gitcomet-ui-kit/assets/icons/{arrow_down_to_line.svg,arrow_up_to_line.svg,computer-cloud-background.svg,computer-cloud-foreground.svg,side_panel_left.svg,side_panel_left_expand.svg,side_panel_right.svg,side_panel_right_expand.svg,squash_arrow.svg}
-- crates/gitcomet-ui-kit/assets/themes/{amber_dark.json,catppuccin.json,eldritch.json,ember.json,gitcomet.json,github.json,grove.json,gruvbox.json,hobotnica.json,iris.json,monokai.json,night_owl.json,nord.json,ocean.json,one_dark_pro.json,rose.json,solarized.json,sunset_veil.json,tokyo_night.json}
+- crates/gitcomet-ui-kit/assets/themes/{amber_dark.json,catppuccin.json,eldritch.json,ember.json,gitcomet.json,github.json,grove.json,gruvbox.json,gitpad.json,iris.json,monokai.json,night_owl.json,nord.json,ocean.json,one_dark_pro.json,rose.json,solarized.json,sunset_veil.json,tokyo_night.json}
 - crates/gitcomet-ui-kit/src/{appearance.rs,bundled_fonts.rs,elevation.rs,font_preferences.rs,icons.rs,interaction.rs,interaction_tests.rs,lib.rs,linux_gui_env.rs,motion.rs,scrollbar.rs,smooth_scroll.rs,text_input/render.rs,theme.rs,theme/tests.rs,theme/window.rs,tooltip.rs,tooltip_host.rs,window_chrome/mod.rs,window_chrome/tests.rs}
 - crates/gitcomet-ui-kit/src/components/{action_button.rs,avatar.rs,badge.rs,banner.rs,button.rs,checkbox.rs,containers.rs,diff_stat.rs,interstitial.rs,mod.rs,modal.rs,navigation.rs,panel_tab.rs,quick_search_bar.rs,resize_grip.rs,segmented_control.rs,settings_rows.rs,shortcut_keys.rs,skeleton.rs,sliding_indicator.rs,split_button.rs,split_pane.rs,tab.rs,tab_bar.rs,toast.rs,tokens.rs}
 
@@ -88,4 +88,4 @@ repository tabs, including restored tabs, through the public extension API:
 - crates/gitcomet-extension-api/src/host.rs
 
 These modifications are licensed under the same AGPL-3.0-only terms.
-GitHobotnica is not affiliated with or endorsed by AutoExplore Oy.
+Gitpad is not affiliated with or endorsed by AutoExplore Oy.

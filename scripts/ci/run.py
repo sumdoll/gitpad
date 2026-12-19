@@ -31,7 +31,7 @@ UI = "gitcomet-ui-gpui"
 # process-global platform state, so each of these harnesses runs as one libtest
 # process on every platform instead of nextest's process per test.
 GPUI_PACKAGES = (UI, "gitcomet-ui-kit", "gitcomet-ui-media", "gitcomet-ui-terminal",
-                 "gitcomet-extension-example", "githobotnica-github")
+                 "gitcomet-extension-example", "gitpad-github")
 NEXTEST_PROFILES = ("ci", "ci-git-limited", "ci-watch-first", "ci-watch-limited-4", "ci-watch-limited-8", "ci-throughput")
 WATCHER_FILTER = ('package(=gitcomet-fs-watch) | (package(=gitcomet-state) & '
                   '(test(native_sync_) | test(native_barrier_) | test(::selective::synchronization::) | '
@@ -47,14 +47,14 @@ PURE_BATCHES = {
 # Downstream products enable the application's GUI. Build them in separate
 # contexts so feature unification keeps the application headless in workspace.
 EXAMPLE_PACKAGES = ("gitcomet-extension-example", "gitcomet-extension-example-app")
-GITHOBOTNICA_PACKAGES = ("githobotnica", "githobotnica-github")
+GITPAD_PACKAGES = ("gitpad", "gitpad-github")
 CONTEXTS = {
     # `gitcomet-ui-gpui?/default` gives the UI host its own default features
     # back. The `?` keeps the application crates headless: without it the same
     # switch also turns on their optional UI host dependency, with no runtime
     # feature to use it.
     "workspace": ["--workspace",
-                  *(arg for package in (*EXAMPLE_PACKAGES, *GITHOBOTNICA_PACKAGES) for arg in ("--exclude", package)),
+                  *(arg for package in (*EXAMPLE_PACKAGES, *GITPAD_PACKAGES) for arg in ("--exclude", package)),
                   "--no-default-features", "--features", "gix,gitcomet-ui-gpui?/default"],
     "core": ["-p", "gitcomet-core"],
     "diagrams": ["-p", "gitcomet-diagrams"],
@@ -65,7 +65,7 @@ CONTEXTS = {
     "app-gui": ["-p", "gitcomet", "-p", "gitcomet-app"],
     "ui": ["-p", UI],
     "example": [arg for package in EXAMPLE_PACKAGES for arg in ("-p", package)],
-    "githobotnica": [arg for package in GITHOBOTNICA_PACKAGES for arg in ("-p", package)],
+    "gitpad": [arg for package in GITPAD_PACKAGES for arg in ("-p", package)],
 }
 DISPLAY_PROFILES = {
     "x11-gnome": (":99", "", "x11", "GNOME"),

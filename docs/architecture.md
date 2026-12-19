@@ -1,7 +1,7 @@
 # Architecture
 
 For the fork's launcher, GitHub extension, and desktop integration, see
-[GitHobotnica architecture](githobotnica-architecture.md).
+[Gitpad architecture](gitpad-architecture.md).
 
 GitComet separates Git contracts, application state, and GPUI presentation, with explicit owners for repository work and editable documents.
 

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="plate" x1="256" y1="0" x2="256" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#191c25" />
+      <stop offset="0.55" stop-color="#0d0f14" />
+      <stop offset="1" stop-color="#07080b" />
+    </linearGradient>
+    <linearGradient id="rim" x1="256" y1="0" x2="256" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.22" />
+      <stop offset="0.45" stop-color="#ffffff" stop-opacity="0.04" />
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.10" />
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse"
+      gradientTransform="translate(200 170) rotate(52) scale(310 310)">
+      <stop offset="0" stop-color="#F59E0B" stop-opacity="0.26" />
+      <stop offset="0.55" stop-color="#F59E0B" stop-opacity="0.06" />
+      <stop offset="1" stop-color="#F59E0B" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="trunk" x1="192" y1="106" x2="192" y2="416" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FDE68A" />
+      <stop offset="0.5" stop-color="#FBBF24" />
+      <stop offset="1" stop-color="#EA8A0C" />
+    </linearGradient>
+    <linearGradient id="branch" x1="330" y1="240" x2="330" y2="374" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7DD3FC" />
+      <stop offset="1" stop-color="#0EA5E9" />
+    </linearGradient>
+  </defs>
+
+  <!-- keycap plate -->
+  <rect width="512" height="512" rx="118" fill="url(#plate)" />
+  <rect x="8" y="8" width="496" height="496" rx="110" fill="url(#glow)" />
+  <rect x="5" y="5" width="502" height="502" rx="113" stroke="url(#rim)" stroke-width="6" />
+
+  <!-- git graph: trunk, branch, commits -->
+  <path d="M192 150V372" stroke="url(#trunk)" stroke-width="26" stroke-linecap="round" />
+  <path d="M192 246C268 246 330 258 330 312" stroke="url(#branch)" stroke-width="26" stroke-linecap="round" />
+
+  <circle cx="192" cy="150" r="44" fill="url(#trunk)" />
+  <circle cx="192" cy="150" r="18" fill="#0b0d12" />
+  <circle cx="192" cy="372" r="44" fill="url(#trunk)" />
+  <circle cx="192" cy="372" r="18" fill="#0b0d12" />
+  <circle cx="330" cy="330" r="44" fill="url(#branch)" />
+  <circle cx="330" cy="330" r="18" fill="#0b0d12" />
+</svg>

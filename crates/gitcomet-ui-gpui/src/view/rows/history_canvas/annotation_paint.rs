@@ -395,14 +395,8 @@ mod tests {
         use crate::theme::{WCAG_AA_TEXT, contrast_ratio};
 
         let themes = [
-            (
-                "hobotnica_light",
-                AppTheme::from_key("hobotnica_light").unwrap(),
-            ),
-            (
-                "hobotnica_dark",
-                AppTheme::from_key("hobotnica_dark").unwrap(),
-            ),
+            ("gitpad_light", AppTheme::from_key("gitpad_light").unwrap()),
+            ("gitpad_dark", AppTheme::from_key("gitpad_dark").unwrap()),
             ("gitcomet_light", AppTheme::gitcomet_light()),
             ("gitcomet_dark", AppTheme::gitcomet_dark()),
         ];
